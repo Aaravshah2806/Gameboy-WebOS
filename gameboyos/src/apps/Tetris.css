@@ -1,0 +1,100 @@
+.tetris-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.tetris-content {
+  display: flex;
+  flex: 1;
+  padding: 6px;
+  gap: 8px;
+}
+
+.tetris-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 50px;
+}
+
+.tetris-stat {
+  background: var(--gb-light);
+  border: 2px solid var(--gb-dark);
+  border-radius: 3px;
+  padding: 4px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  color: var(--gb-dark);
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--gb-dark);
+}
+
+.tetris-board {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tetris-board canvas {
+  border: 3px solid var(--gb-dark);
+  border-radius: 2px;
+  image-rendering: pixelated;
+}
+
+.tetris-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 56, 15, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.tetris-menu {
+  text-align: center;
+  padding: 16px;
+}
+
+.tetris-menu h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--gb-bg);
+  margin-bottom: 12px;
+}
+
+.tetris-menu p {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-off);
+  margin: 6px 0;
+  line-height: 1.8;
+}
+
+.start-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  background: var(--gb-bg);
+  color: var(--gb-dark);
+  border: none;
+  padding: 10px 20px;
+  margin-top: 16px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.start-btn:hover {
+  background: var(--gb-off);
+}

@@ -1,0 +1,10 @@
+.chess-app { background: var(--gb-off, #C4CFA1) !important; display: flex; flex-direction: column; align-items: center; }
+.chess-status { font-family: 'Press Start 2P', monospace; font-size: 6px; color: var(--gb-dark); padding: 4px; }
+.chess-board { display: grid; grid-template-columns: repeat(8, 1fr); width: 256px; height: 256px; border: 2px solid var(--gb-dark); }
+.chess-cell { display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 22px; transition: background 0.1s; }
+.chess-cell.light { background: #ebecd0; }
+.chess-cell.dark { background: #779556; }
+.chess-cell.selected { background: #f6f669 !important; }
+.chess-cell:hover { opacity: 0.85; }
+.chess-piece.black { filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3)); }
+.chess-piece.white { filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2)); }

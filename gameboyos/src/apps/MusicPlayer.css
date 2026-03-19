@@ -1,0 +1,215 @@
+/* ── Music Player App ── */
+
+.music-app {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  gap: 8px;
+}
+
+.vinyl-animation {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--gb-dark, #0F380F) 0deg,
+    var(--gb-mid, #306230) 90deg,
+    var(--gb-dark, #0F380F) 180deg,
+    var(--gb-mid, #306230) 270deg,
+    var(--gb-dark, #0F380F) 360deg
+  );
+  border: 3px solid var(--gb-dark, #0F380F);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.vinyl.spinning {
+  animation: spin 2s linear infinite;
+}
+
+.vinyl-center {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--gb-bg, #9BBC0F);
+  border: 2px solid var(--gb-dark, #0F380F);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.track-info {
+  text-align: center;
+}
+
+.track-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--gb-dark, #0F380F);
+}
+
+.track-artist {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: var(--gb-mid, #306230);
+  margin-top: 2px;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 85%;
+}
+
+.time-label {
+  font-family: 'VT323', monospace;
+  font-size: 10px;
+  color: var(--gb-mid, #306230);
+  min-width: 24px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background-color: var(--gb-off, #C4CFA1);
+  border: 1px solid var(--gb-dark, #0F380F);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--gb-dark, #0F380F);
+  transition: width 0.1s linear;
+}
+
+.player-secondary-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.secondary-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.secondary-btn.active {
+  opacity: 1;
+}
+
+.player-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.player-controls button {
+  background: var(--gb-off, #C4CFA1);
+  border: 2px solid var(--gb-dark, #0F380F);
+  border-radius: 3px;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: all 0.1s;
+}
+
+.player-controls button:active {
+  transform: scale(0.9);
+  background: var(--gb-dark, #0F380F);
+}
+
+.player-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.play-btn {
+  font-size: 18px !important;
+  padding: 6px 12px !important;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.volume-slider {
+  width: 80px;
+  accent-color: var(--gb-dark, #0F380F);
+}
+
+.playlist {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 8px;
+  border-top: 2px solid var(--gb-dark, #0F380F);
+}
+
+.playlist-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 6px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-dark, #0F380F);
+  border-bottom: 1px solid var(--gb-off, #C4CFA1);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.playlist-item:hover {
+  background-color: var(--gb-light, #8BAC0F);
+}
+
+.playlist-item.active {
+  background-color: var(--gb-dark, #0F380F);
+  color: var(--gb-bg, #9BBC0F);
+}
+
+.player-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--gb-dark, #0F380F);
+  gap: 2px;
+}
+
+.loading-dot {
+  animation: blink 0.6s steps(2) infinite;
+}
+
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

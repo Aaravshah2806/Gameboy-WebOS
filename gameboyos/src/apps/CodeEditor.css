@@ -1,0 +1,21 @@
+.code-editor-app { background: #1e1e2e !important; color: #cdd6f4; display: flex; flex-direction: column; }
+.code-editor-app .app-header { background: #181825; color: #89b4fa; border-bottom: 1px solid #313244; }
+.ce-action { background: none; border: none; color: #89b4fa; font-size: 12px; cursor: pointer; padding: 2px 4px; }
+.ce-tabs { display: flex; background: #181825; border-bottom: 1px solid #313244; overflow-x: auto; height: 20px; }
+.ce-tab { display: flex; align-items: center; gap: 4px; padding: 0 6px; font-size: 6px; font-family: 'VT323', monospace; color: #6c7086; cursor: pointer; border-right: 1px solid #313244; white-space: nowrap; }
+.ce-tab.active { background: #1e1e2e; color: #cdd6f4; }
+.ce-tab-close { font-size: 10px; opacity: 0.5; cursor: pointer; }
+.ce-tab-close:hover { opacity: 1; color: #f38ba8; }
+.ce-sidebar-editor { display: flex; flex: 1; overflow: hidden; }
+.ce-file-list { width: 70px; background: #181825; border-right: 1px solid #313244; overflow-y: auto; padding: 4px 0; }
+.ce-file-item { font-size: 5px; font-family: 'VT323', monospace; padding: 3px 4px; color: #6c7086; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ce-file-item:hover { background: #313244; }
+.ce-file-item.active { color: #cdd6f4; background: #1e1e2e; }
+.ce-editor-area { flex: 1; display: flex; overflow: auto; }
+.ce-line-numbers { width: 24px; background: #181825; color: #45475a; font-family: 'VT323', monospace; font-size: 11px; text-align: right; padding: 4px 3px; line-height: 1.35; user-select: none; flex-shrink: 0; }
+.ce-ln { height: 14.85px; }
+.ce-textarea { flex: 1; background: transparent; border: none; color: #cdd6f4; font-family: 'VT323', monospace; font-size: 11px; padding: 4px 6px; resize: none; outline: none; line-height: 1.35; tab-size: 2; white-space: pre; }
+.ce-keyword { color: #cba6f7; }
+.ce-string { color: #a6e3a1; }
+.ce-comment { color: #585b70; font-style: italic; }
+.ce-number { color: #fab387; }

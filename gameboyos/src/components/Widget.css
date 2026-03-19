@@ -1,0 +1,129 @@
+.widget {
+  background: var(--gb-light);
+  border: 2px solid var(--gb-dark);
+  border-radius: 4px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.widget-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 4px;
+  color: var(--gb-mid);
+  text-transform: uppercase;
+}
+
+/* Clock Widget */
+.widget-clock .widget-time {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--gb-dark);
+  line-height: 1;
+}
+
+.widget-clock .widget-label {
+  font-size: 4px;
+}
+
+/* Date Widget */
+.widget-date .widget-date-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-dark);
+  text-align: center;
+}
+
+/* Battery Widget */
+.widget-battery {
+  flex-direction: row;
+  gap: 4px;
+}
+
+.widget-battery-icon {
+  font-size: 14px;
+}
+
+.widget-battery-value {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--gb-dark);
+}
+
+/* Weather Widget */
+.widget-weather {
+  flex-direction: row;
+  gap: 6px;
+}
+
+.widget-weather-icon {
+  font-size: 18px;
+}
+
+.widget-weather-temp {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: var(--gb-dark);
+}
+
+.widget-weather-placeholder {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: var(--gb-mid);
+}
+
+/* Notes Widget */
+.widget-notes {
+  width: 100%;
+}
+
+.widget-notes-preview {
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  color: var(--gb-dark);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+/* Fullscreen Widgets */
+body.fullscreen-mode .widget {
+  padding: 12px;
+  border-width: 3px;
+}
+
+body.fullscreen-mode .widget-time {
+  font-size: 40px !important;
+}
+
+body.fullscreen-mode .widget-date-text {
+  font-size: 12px !important;
+}
+
+body.fullscreen-mode .widget-label {
+  font-size: 8px !important;
+}
+
+body.fullscreen-mode .widget-battery-icon {
+  font-size: 28px;
+}
+
+body.fullscreen-mode .widget-battery-value {
+  font-size: 32px;
+}
+
+body.fullscreen-mode .widget-weather-icon {
+  font-size: 36px;
+}
+
+body.fullscreen-mode .widget-weather-temp {
+  font-size: 36px;
+}
+
+body.fullscreen-mode .widget-notes-preview {
+  font-size: 20px;
+}

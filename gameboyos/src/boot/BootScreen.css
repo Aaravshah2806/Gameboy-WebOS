@@ -1,0 +1,108 @@
+/* ── Boot Screen ── */
+
+.screen-container {
+  width: 330px;
+  height: 296px;
+  background-color: var(--gb-bg, #9BBC0F);
+  border: 4px solid #222;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow:
+    inset 3px 3px 10px rgba(0,0,0,0.35),
+    inset -2px -2px 6px rgba(0,0,0,0.15),
+    0 0 0 8px #2a2a2a,
+    0 0 0 10px #1a1a1a;
+}
+
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  z-index: 10;
+  pointer-events: none;
+  animation: scanline 6s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(50%); }
+}
+
+.boot-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(-200%);
+}
+
+.boot-layer.drop {
+  animation: logo-drop 2s steps(30) forwards;
+}
+
+.boot-layer.flash {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.flash-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.boot-layer.flash ~ .flash-layer {
+  animation: screen-flash 0.25s steps(3) forwards;
+}
+
+@keyframes logo-drop {
+  0%   { transform: translateY(-200%); opacity: 0; }
+  15%  { opacity: 1; }
+  55%  { transform: translateY(0); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes screen-flash {
+  0%   { background-color: rgba(255,255,255,0.8); }
+  100% { background-color: transparent; }
+}
+
+/* Logo */
+.logo-container {
+  text-align: center;
+}
+
+.logo-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  color: var(--gb-dark, #0F380F);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  line-height: 1.4;
+  text-shadow: 2px 2px 0 var(--gb-mid, #306230);
+}
+
+.logo-sub {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--gb-dark, #0F380F);
+  margin-top: 12px;
+  opacity: 0.7;
+  line-height: 1.6;
+}

@@ -1,0 +1,233 @@
+/* ── Theme Store App ── */
+
+.theme-store {
+  display: flex;
+  flex-direction: column;
+}
+
+.store-tabs {
+  display: flex;
+  background: var(--gb-dark);
+  padding: 4px;
+  gap: 4px;
+}
+
+.store-tab {
+  flex: 1;
+  background: var(--gb-mid);
+  border: none;
+  color: var(--gb-bg);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.store-tab.active {
+  background: var(--gb-bg);
+  color: var(--gb-dark);
+}
+
+.store-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.theme-section {
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--gb-dark);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--gb-mid);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.theme-card {
+  background: var(--gb-light);
+  border: 2px solid var(--gb-dark);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.theme-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.theme-card.active {
+  border-color: var(--gb-mid);
+  box-shadow: 0 0 0 2px var(--gb-bg), 0 0 0 4px var(--gb-mid);
+}
+
+.theme-card.locked {
+  opacity: 0.8;
+}
+
+.theme-card.unlocked {
+  border-color: var(--gb-mid);
+}
+
+.theme-preview {
+  height: 60px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-buttons {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.theme-info {
+  padding: 8px;
+}
+
+.theme-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-dark);
+  margin-bottom: 4px;
+}
+
+.theme-badge {
+  display: inline-block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.theme-badge.free {
+  background: var(--gb-mid);
+  color: var(--gb-bg);
+}
+
+.theme-badge.unlocked {
+  background: var(--gb-dark);
+  color: var(--gb-bg);
+}
+
+.achievement-req {
+  font-family: 'VT323', monospace;
+  font-size: 10px;
+  color: var(--gb-mid);
+  margin-bottom: 4px;
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--gb-off);
+  border: 1px solid var(--gb-dark);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gb-dark);
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-family: 'VT323', monospace;
+  font-size: 10px;
+  color: var(--gb-mid);
+  text-align: right;
+}
+
+.achievements-section {
+  margin-top: 16px;
+}
+
+.achievement-card {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--gb-light);
+  border: 1px solid var(--gb-mid);
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.achievement-card.complete {
+  border-color: var(--gb-mid);
+  background: linear-gradient(135deg, var(--gb-light) 0%, var(--gb-bg) 100%);
+}
+
+.achievement-icon {
+  font-size: 20px;
+}
+
+.achievement-info {
+  flex: 1;
+}
+
+.achievement-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-dark);
+  margin-bottom: 2px;
+}
+
+.achievement-desc {
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  color: var(--gb-mid);
+  margin-bottom: 4px;
+}
+
+.achievement-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-progress {
+  flex: 1;
+  height: 4px;
+  background: var(--gb-off);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mini-fill {
+  height: 100%;
+  background: var(--gb-mid);
+  transition: width 0.3s;
+}
+
+.achievement-progress span {
+  font-family: 'VT323', monospace;
+  font-size: 10px;
+  color: var(--gb-dark);
+}

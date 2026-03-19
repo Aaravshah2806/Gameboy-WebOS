@@ -1,0 +1,493 @@
+/* ═══════════════════════════════════════════════
+   OS SHELL — Screen, Desktop Grid, Controls
+   ═══════════════════════════════════════════════ */
+
+/* "DOT MATRIX" header above screen */
+.screen-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.header-line {
+  height: 2px;
+  width: 40px;
+  background-color: var(--gb-dark);
+  opacity: 0.15;
+  border-radius: 1px;
+}
+
+.header-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  color: var(--gb-dark);
+  opacity: 0.35;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* ── LCD Screen Container ── */
+.screen-container {
+  width: 330px;
+  height: 296px;
+  background-color: var(--gb-bg);
+  border: 4px solid #222;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Inset LCD shadow for depth */
+  box-shadow:
+    inset 3px 3px 10px rgba(0,0,0,0.35),
+    inset -2px -2px 6px rgba(0,0,0,0.15),
+    0 0 0 8px #2a2a2a,
+    0 0 0 10px #1a1a1a;
+}
+
+/* Scanline overlay */
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  z-index: 10;
+  pointer-events: none;
+  animation: scanline 6s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(50%); }
+}
+
+/* ── OS Shell Content (inside screen) ── */
+.os-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* Status Bar */
+.status-bar {
+  height: 18px;
+  background-color: var(--gb-dark);
+  color: var(--gb-bg);
+  font-size: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px;
+  margin-bottom: 6px;
+  border-radius: 2px;
+}
+
+.status-icons {
+  display: flex;
+  gap: 6px;
+  font-size: 5px;
+  align-items: center;
+}
+
+.status-help {
+  background: var(--gb-bg);
+  color: var(--gb-dark);
+  border: 1px solid var(--gb-bg);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  cursor: pointer;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.status-help:hover {
+  background: var(--gb-light);
+}
+
+.status-qs {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 6px;
+  padding: 0;
+  opacity: 0.8;
+}
+
+.status-qs:hover {
+  opacity: 1;
+}
+
+.status-fullscreen {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 6px;
+  padding: 0;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.status-fullscreen:hover {
+  opacity: 1;
+}
+
+.status-fullscreen.active {
+  color: var(--gb-bg);
+  opacity: 1;
+}
+
+.fullscreen-exit {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: var(--gb-dark, #0F380F);
+  color: var(--gb-bg, #9BBC0F);
+  border: 2px solid var(--gb-bg, #9BBC0F);
+  border-radius: 4px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  z-index: 1000;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.fullscreen-exit:hover {
+  opacity: 1;
+}
+
+/* ── Desktop Grid (App Icons) ── */
+.desktop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 8px;
+  padding: 4px 2px;
+  flex: 1;
+}
+
+.app-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.app-icon:hover .app-box {
+  background-color: var(--gb-bg);
+  box-shadow: 0 0 0 2px var(--gb-dark);
+}
+
+.app-icon:active {
+  transform: scale(0.92);
+}
+
+.app-box {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--gb-dark);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gb-light);
+  font-size: 16px;
+  transition: all 0.12s;
+}
+
+.app-label {
+  font-size: 5px;
+  color: var(--gb-dark);
+  letter-spacing: 0.5px;
+  text-align: center;
+  max-width: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-message {
+  text-align: center;
+  font-size: 7px;
+  line-height: 1.6;
+  color: var(--gb-mid);
+  padding: 6px 0;
+  animation: blink-msg 1.5s step-end infinite;
+}
+
+@keyframes blink-msg {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   PHYSICAL CONTROLS — D-Pad, Buttons, Start/Select
+   ═══════════════════════════════════════════════ */
+
+.controls-area {
+  margin-top: 28px;
+  width: 100%;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* D-Pad */
+.dpad {
+  position: relative;
+  width: 90px;
+  height: 90px;
+}
+
+.dpad-vertical {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 90px;
+  height: 30px;
+  background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.dpad-horizontal {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 30px;
+  height: 90px;
+  background: linear-gradient(90deg, #2a2a2a, #1a1a1a);
+  border-radius: 3px;
+  box-shadow: 2px 0 4px rgba(0,0,0,0.4);
+}
+
+.dpad-center {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 30px;
+  height: 30px;
+  background: #222;
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,0.5);
+  border-radius: 2px;
+}
+
+/* Clickable D-pad zones */
+.dpad-btn {
+  position: absolute;
+  cursor: pointer;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.dpad-btn:hover { opacity: 0.15; background: #fff; }
+.dpad-btn:active { opacity: 0.3; background: #fff; }
+.dpad-up { top: 0; left: 30px; width: 30px; height: 30px; border-radius: 3px 3px 0 0; }
+.dpad-down { bottom: 0; left: 30px; width: 30px; height: 30px; border-radius: 0 0 3px 3px; }
+.dpad-left { top: 30px; left: 0; width: 30px; height: 30px; border-radius: 3px 0 0 3px; }
+.dpad-right { top: 30px; right: 0; width: 30px; height: 30px; border-radius: 0 3px 3px 0; }
+
+/* Action Buttons (A, B) */
+.action-buttons {
+  display: flex;
+  gap: 14px;
+  transform: rotate(-25deg);
+  margin-top: 12px;
+}
+
+.btn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.red-btn {
+  background: linear-gradient(145deg, #a8244f, #6e1438);
+  box-shadow:
+    0 4px 0 #4a0e28,
+    0 6px 8px rgba(0,0,0,0.3);
+}
+
+.red-btn:hover {
+  background: linear-gradient(145deg, #b82a58, #8b1848);
+}
+
+.red-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #4a0e28,
+    0 2px 4px rgba(0,0,0,0.3);
+}
+
+.btn-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--gb-dark);
+  margin-top: 6px;
+  opacity: 0.6;
+}
+
+/* Start / Select */
+.start-select-area {
+  margin-top: 14px;
+  display: flex;
+  gap: 20px;
+  transform: rotate(-25deg);
+}
+
+.small-btn {
+  width: 44px;
+  height: 10px;
+  background: linear-gradient(180deg, #555, #333);
+  border-radius: 5px;
+  box-shadow: 0 2px 0 #222;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+
+.small-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #222;
+}
+
+/* Start/Select Labels */
+.start-select-labels {
+  display: flex;
+  gap: 20px;
+  transform: rotate(-25deg);
+  margin-top: 2px;
+  justify-content: center;
+}
+
+/* ── Notification Tray ── */
+.notification-tray {
+  position: absolute;
+  top: 26px;
+  left: 4px;
+  right: 4px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.notification-toast {
+  background: var(--gb-dark, #0F380F);
+  color: var(--gb-bg, #9BBC0F);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  animation: toast-in 0.3s ease-out, toast-out 0.3s ease-in 2.7s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+@keyframes toast-in {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ── App Switcher Overlay ── */
+.app-switcher-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: rgba(15, 56, 15, 0.92);
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 4px;
+}
+
+.app-switcher-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--gb-bg, #9BBC0F);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.switcher-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(155, 188, 15, 0.15);
+  padding: 6px 8px;
+  border: 1px solid var(--gb-bg, #9BBC0F);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.switcher-item:hover {
+  background: rgba(155, 188, 15, 0.3);
+}
+
+.switcher-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-bg, #9BBC0F);
+  text-transform: uppercase;
+}
+
+.switcher-close {
+  font-size: 12px;
+  color: #e74c3c;
+  cursor: pointer;
+}
+
+.switcher-dismiss {
+  margin-top: auto;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  background: var(--gb-bg, #9BBC0F);
+  color: var(--gb-dark, #0F380F);
+  border: none;
+  border-radius: 3px;
+  padding: 6px;
+  cursor: pointer;
+}

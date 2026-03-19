@@ -1,0 +1,163 @@
+/* ── Settings App ── */
+
+.startup-name-input {
+  width: 100%;
+  background: var(--gb-light, #8BAC0F);
+  border: 2px solid var(--gb-dark, #0F380F);
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--gb-dark, #0F380F);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.settings-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.setting-group {
+  margin-bottom: 12px;
+}
+
+.setting-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.setting-header h3 {
+  margin: 0;
+}
+
+.store-link {
+  background: none;
+  border: none;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-dark, #0F380F);
+  cursor: pointer;
+  padding: 4px 8px;
+  background: var(--gb-light);
+  border-radius: 3px;
+}
+
+.store-link:hover {
+  background: var(--gb-mid);
+  color: var(--gb-bg);
+}
+
+.setting-group h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--gb-dark, #0F380F);
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--gb-mid, #306230);
+  padding-bottom: 4px;
+}
+
+.theme-grid,
+.palette-grid,
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.palette-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.theme-btn,
+.palette-btn,
+.wallpaper-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  padding: 6px 4px;
+  border: 2px solid var(--gb-dark, #0F380F);
+  border-radius: 3px;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  transition: transform 0.1s, box-shadow 0.1s;
+  position: relative;
+}
+
+.palette-btn {
+  color: var(--gb-dark, #0F380F);
+  text-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  gap: 4px;
+}
+
+.palette-preview {
+  display: flex;
+  gap: 2px;
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid rgba(0,0,0,0.2);
+}
+
+.palette-name {
+  font-size: 5px;
+  text-align: center;
+}
+
+.theme-btn:hover,
+.palette-btn:hover,
+.wallpaper-btn:hover {
+  transform: scale(1.03);
+}
+
+.theme-btn.active,
+.palette-btn.active,
+.wallpaper-btn.active {
+  box-shadow: 0 0 0 2px var(--gb-bg, #9BBC0F), 0 0 0 4px var(--gb-dark, #0F380F);
+  transform: scale(1.05);
+}
+
+.theme-btn.locked {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+}
+
+.lock-icon {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 6px;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-dark, #0F380F);
+  padding: 4px 0;
+}
+
+.toggle-row input[type="checkbox"] {
+  accent-color: var(--gb-dark, #0F380F);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.wallpaper-btn {
+  min-height: 40px;
+  color: var(--gb-dark, #0F380F);
+  text-shadow: none;
+}

@@ -1,0 +1,76 @@
+.notes-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.empty-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--gb-dark);
+  margin-bottom: 8px;
+}
+
+.empty-text {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: var(--gb-mid);
+  margin-bottom: 16px;
+}
+
+.empty-btn {
+  background: var(--gb-dark);
+  color: var(--gb-bg);
+  border: none;
+  padding: 10px 20px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--gb-mid);
+  transition: all 0.1s;
+}
+
+.empty-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--gb-mid);
+}
+
+.note-item {
+  border: 2px solid var(--gb-dark);
+  margin-bottom: 8px;
+  padding: 8px;
+  cursor: pointer;
+  background: var(--gb-light);
+}
+
+.note-item:active {
+  background: var(--gb-mid);
+  color: var(--gb-bg);
+}
+
+.note-title {
+  font-size: 8px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.note-preview {
+  font-size: 6px;
+  color: var(--gb-mid);
+  line-height: 1.4;
+}

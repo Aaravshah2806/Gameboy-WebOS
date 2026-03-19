@@ -1,0 +1,226 @@
+.weather-app {
+  background: var(--gb-bg) !important;
+  display: flex;
+  flex-direction: column;
+  color: var(--gb-dark);
+}
+
+.weather-app .app-header {
+  background: var(--gb-dark);
+  color: var(--gb-bg);
+}
+
+.geo-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.geo-btn:hover {
+  opacity: 0.7;
+}
+
+.weather-search {
+  padding: 6px;
+}
+
+.weather-search form {
+  display: flex;
+  gap: 4px;
+}
+
+.weather-input {
+  flex: 1;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  background: var(--gb-off);
+  border: 2px solid var(--gb-dark);
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: var(--gb-dark);
+  outline: none;
+}
+
+.weather-input:focus {
+  background: var(--gb-bg);
+  border-color: var(--gb-mid);
+}
+
+.weather-go {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  background: var(--gb-dark);
+  color: var(--gb-bg);
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.weather-go:active {
+  transform: scale(0.95);
+}
+
+.weather-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.weather-loading {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--gb-mid);
+  display: flex;
+  gap: 2px;
+}
+
+.weather-loading span {
+  animation: blink 0.6s steps(2) infinite;
+}
+
+.weather-loading span:nth-child(2) { animation-delay: 0.2s; }
+.weather-loading span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.weather-error {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #e74c3c;
+  text-align: center;
+}
+
+.weather-hint {
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  color: var(--gb-mid);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.weather-card {
+  text-align: center;
+  width: 100%;
+}
+
+.weather-main {
+  margin-bottom: 12px;
+}
+
+.weather-icon-lg {
+  font-size: 48px;
+  margin-bottom: 4px;
+}
+
+.weather-temp-lg {
+  font-family: 'VT323', monospace;
+  font-size: 48px;
+  color: var(--gb-dark);
+  line-height: 1;
+}
+
+.weather-desc-lg {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--gb-mid);
+  margin: 4px 0;
+}
+
+.weather-city-lg {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-dark);
+}
+
+.weather-details-grid {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px;
+  background: var(--gb-light);
+  border-radius: 4px;
+  border: 2px solid var(--gb-dark);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.detail-icon {
+  font-size: 16px;
+}
+
+.detail-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  color: var(--gb-mid);
+}
+
+.detail-value {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--gb-dark);
+}
+
+.weather-forecast {
+  padding: 8px;
+  border-top: 2px solid var(--gb-dark);
+  background: var(--gb-off);
+}
+
+.forecast-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--gb-dark);
+  margin-bottom: 6px;
+}
+
+.forecast-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.forecast-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+
+.forecast-date {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 5px;
+  color: var(--gb-mid);
+}
+
+.forecast-icon {
+  font-size: 16px;
+}
+
+.forecast-temps {
+  display: flex;
+  gap: 4px;
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+}
+
+.temp-max {
+  color: var(--gb-dark);
+}
+
+.temp-min {
+  color: var(--gb-mid);
+}

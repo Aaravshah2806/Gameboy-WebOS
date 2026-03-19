@@ -1,0 +1,63 @@
+/* ── Text Editor App ── */
+
+.text-editor {
+  flex: 1;
+  background-color: var(--gb-light, #8BAC0F);
+  border: none;
+  padding: 8px;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--gb-dark, #0F380F);
+  resize: none;
+  outline: none;
+  line-height: 1.3;
+}
+
+.text-editor::placeholder {
+  color: var(--gb-mid, #306230);
+  opacity: 0.5;
+}
+
+.filename-input {
+  background: transparent;
+  border: none;
+  color: var(--gb-bg, #9BBC0F);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  outline: none;
+  flex: 1;
+}
+
+.save-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.1s;
+}
+
+.save-btn:active {
+  transform: scale(0.85);
+}
+
+.editor-footer {
+  height: 20px;
+  background-color: var(--gb-dark, #0F380F);
+  color: var(--gb-mid, #306230);
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.dirty-indicator {
+  color: var(--gb-bg, #9BBC0F);
+  animation: blink-dirty 0.8s step-end infinite;
+}
+
+@keyframes blink-dirty {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

@@ -1,0 +1,10 @@
+.racing-app { background: #1a1a1a !important; display: flex; flex-direction: column; }
+.racing-canvas-wrap { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+.racing-canvas { border: 2px solid #444; border-radius: 2px; }
+.racing-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; z-index: 5; }
+.racing-start { font-family: 'Press Start 2P', monospace; font-size: 8px; background: #e74c3c; color: #fff; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer; }
+.racing-start:hover { background: #c0392b; }
+.racing-go { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #fff; text-align: center; line-height: 1.6; }
+.racing-controls { display: flex; justify-content: center; gap: 20px; padding: 6px; }
+.racing-controls button { font-size: 18px; background: #333; color: #fff; border: none; border-radius: 4px; padding: 4px 16px; cursor: pointer; }
+.racing-controls button:active { background: #555; }

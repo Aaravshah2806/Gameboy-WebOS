@@ -1,0 +1,11 @@
+.snake-app { background: #9BBC0F !important; display: flex; flex-direction: column; }
+.snake-app .app-header { background: #0F380F; color: #9BBC0F; justify-content: space-between; }
+.snake-scores { display: flex; gap: 8px; font-size: 6px; }
+.snake-canvas-wrap { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+.snake-canvas { border: 2px solid #0F380F; }
+.snake-overlay { position: absolute; inset: 0; background: rgba(15, 56, 15, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.snake-start { font-family: 'Press Start 2P', monospace; font-size: 8px; background: #9BBC0F; color: #0F380F; border: 2px solid #0F380F; border-radius: 4px; padding: 10px 20px; cursor: pointer; box-shadow: 3px 3px 0 #306230; }
+.snake-start:hover { background: #8BAC0F; transform: scale(1.05); }
+.snake-start:active { transform: scale(0.98); box-shadow: 1px 1px 0 #306230; }
+.snake-go { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #9BBC0F; text-align: center; line-height: 1.8; }
+.snake-hi { font-family: 'Press Start 2P', monospace; font-size: 7px; color: #8BAC0F; }

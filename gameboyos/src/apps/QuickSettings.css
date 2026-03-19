@@ -1,0 +1,62 @@
+.quick-settings-app {
+  display: flex;
+  flex-direction: column;
+}
+
+.qs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 12px;
+  flex: 1;
+}
+
+.qs-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 8px;
+  background: var(--gb-light, #8BAC0F);
+  border: 3px solid var(--gb-dark, #0F380F);
+  cursor: pointer;
+  transition: all 0.1s;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.qs-btn:active {
+  transform: scale(0.95);
+  background: var(--gb-dark, #0F380F);
+  color: var(--gb-bg, #9BBC0F);
+}
+
+.qs-btn:active .qs-icon,
+.qs-btn:active .qs-label {
+  color: var(--gb-bg, #9BBC0F);
+}
+
+.qs-icon {
+  font-size: 24px;
+}
+
+.qs-label {
+  font-size: 6px;
+  color: var(--gb-dark, #0F380F);
+  text-align: center;
+}
+
+.qs-info {
+  padding: 12px;
+  background: var(--gb-off, #C4CFA1);
+  border-top: 2px solid var(--gb-dark, #0F380F);
+}
+
+.qs-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: var(--gb-dark, #0F380F);
+  padding: 2px 0;
+}

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEBOY OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --accent-cyan: #00ffff;
+            --accent-magenta: #ff00ff;
+            --accent-yellow: #ffff00;
+            --text-primary: #ffffff;
+            --text-muted: #666680;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background Grid */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 15s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        
+        .logo {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 20px var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,255,255,0.1);
+            border: 1px solid rgba(0,255,255,0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--accent-cyan);
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,255,0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(0,255,255,0); }
+        }
+        
+        .hero h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(24px, 5vw, 48px);
+            line-height: 1.4;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        /* GameBoy Preview */
+        .gameboy-preview {
+            position: relative;
+            width: 280px;
+            height: 480px;
+            margin: 60px auto;
+            perspective: 1000px;
+        }
+        
+        .gameboy-device {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: floatDevice 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatDevice {
+            0%, 100% { transform: rotateY(-15deg) rotateX(5deg) translateY(0); }
+            50% { transform: rotateY(-15deg) rotateX(5deg) translateY(-20px); }
+        }
+        
+        .device-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #c0c0c0 0%, #909090 50%, #a8a8a8 100%);
+            border-radius: 30px 30px 100px 30px;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.5),
+                inset 0 -5px 20px rgba(0,0,0,0.2),
+                inset 0 5px 20px rgba(255,255,255,0.3);
+            overflow: hidden;
+        }
+        
+        .device-screen-frame {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 190px;
+            background: #1a1a1a;
+            border-radius: 15px 15px 50px 15px;
+            padding: 15px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
+        }
+        
+        .device-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--accent-cyan);
+            border-radius: 8px 8px 40px 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .screen-content {
+            padding: 15px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            color: #0F380F;
+            line-height: 2;
+        }
+        
+        .screen-content h3 {
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .screen-apps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+        
+        .screen-app {
+            width: 28px;
+            height: 28px;
+            background: #8BAC0F;
+            border: 2px solid #0F380F;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .scanlines-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent 0px,
+                transparent 2px,
+                rgba(0,0,0,0.1) 2px,
+                rgba(0,0,0,0.1) 4px
+            );
+            pointer-events: none;
+        }
+        
+        .device-brand {
+            position: absolute;
+            top: 245px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            color: #333;
+            letter-spacing: -1px;
+        }
+        
+        .device-dpad {
+            position: absolute;
+            top: 280px;
+            left: 50px;
+            width: 70px;
+            height: 70px;
+        }
+        
+        .dpad-cross {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            background: #222;
+            border-radius: 3px;
+        }
+        
+        .dpad-h, .dpad-v {
+            position: absolute;
+            background: #333;
+        }
+        
+        .dpad-h { width: 70px; height: 24px; top: 50%; left: 0; transform: translateY(-50%); border-radius: 3px; }
+        .dpad-v { width: 24px; height: 70px; left: 50%; top: 0; transform: translateX(-50%); border-radius: 3px; }
+        
+        .device-buttons {
+            position: absolute;
+            top: 300px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            transform: rotate(-25deg);
+        }
+        
+        .btn-ab {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(145deg, #cc2952, #8B1D4F);
+            border-radius: 50%;
+            box-shadow: 0 4px 0 #5a1230, 0 6px 10px rgba(0,0,0,0.3);
+        }
+        
+        .device-start-select {
+            position: absolute;
+            top: 380px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 25px;
+        }
+        
+        .pill-btn {
+            width: 35px;
+            height: 10px;
+            background: #444;
+            border-radius: 5px;
+            transform: rotate(-25deg);
+        }
+        
+        .btn-labels {
+            position: absolute;
+            top: 395px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            color: #555;
+        }
+        
+        .device-led {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            width: 8px;
+            height: 8px;
+            background: #33ff33;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #33ff33, 0 0 20px #33ff33;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Feature Cards */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 100px;
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,255,255,0.2);
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(0,255,255,0.2), rgba(255,0,255,0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 12px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 100px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 32px;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 20px var(--accent-cyan);
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(16px, 3vw, 28px);
+            margin-bottom: 16px;
+        }
+        
+        .cta-section p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            color: var(--bg-dark);
+            border: none;
+            padding: 20px 48px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 12px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(0,255,255,0.3);
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(0,255,255,0.5);
+        }
+        
+        .cta-button span {
+            font-size: 20px;
+        }
+        
+        /* Apps Showcase */
+        .apps-section {
+            margin-bottom: 100px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .section-header h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        
+        .section-header p {
+            color: var(--text-muted);
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 16px;
+        }
+        
+        .app-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .app-item:hover {
+            background: rgba(0,255,255,0.05);
+            border-color: rgba(0,255,255,0.3);
+            transform: scale(1.05);
+        }
+        
+        .app-item-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .app-item-name {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        footer span {
+            color: var(--accent-magenta);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .gameboy-preview { transform: scale(0.8); }
+            .stats { gap: 40px; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🎮</div>
+                GAMEBOY OS
+            </div>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#apps">Apps</a>
+                <a href="#about">About</a>
+            </nav>
+        </header>
+        
+        <section class="hero">
+            <div class="hero-badge">
+                <span>✨</span> Now with AI Chat & Weather
+            </div>
+            <h1>YOUR CHILDHOOD<br>REIMAGINED</h1>
+            <p>A full-featured web operating system wrapped in nostalgic GameBoy aesthetics. 19+ apps, themes, games, and more.</p>
+            
+            <div class="gameboy-preview">
+                <div class="gameboy-device">
+                    <div class="device-body">
+                        <div class="device-led"></div>
+                        <div class="device-screen-frame">
+                            <div class="device-screen">
+                                <div class="screen-content">
+                                    <h3>GAME BOY</h3>
+                                    WebOS v1.0
+                                    <div class="screen-apps">
+                                        <div class="screen-app">🐍</div>
+                                        <div class="screen-app">♟️</div>
+                                        <div class="screen-app">🔢</div>
+                                        <div class="screen-app">📝</div>
+                                        <div class="screen-app">🌤</div>
+                                        <div class="screen-app">🤖</div>
+                                        <div class="screen-app">🎵</div>
+                                        <div class="screen-app">📸</div>
+                                    </div>
+                                </div>
+                                <div class="scanlines-overlay"></div>
+                            </div>
+                        </div>
+                        <div class="device-brand">GAME BOY</div>
+                        <div class="device-dpad">
+                            <div class="dpad-h"></div>
+                            <div class="dpad-v"></div>
+                            <div class="dpad-cross"></div>
+                        </div>
+                        <div class="device-buttons">
+                            <div class="btn-ab"></div>
+                            <div class="btn-ab"></div>
+                        </div>
+                        <div class="device-start-select">
+                            <div class="pill-btn"></div>
+                            <div class="pill-btn"></div>
+                        </div>
+                        <div class="btn-labels">
+                            <span>SELECT</span>
+                            <span>START</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats">
+            <div class="stat-item">
+                <div class="stat-value">19+</div>
+                <div class="stat-label">Apps Included</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Shell Themes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">9</div>
+                <div class="stat-label">Color Palettes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Free Forever</div>
+            </div>
+        </section>
+        
+        <section class="features" id="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>GAMES</h3>
+                <p>Play classic Snake, Tetris, Chess, Racing, and Pokemon-style games right in your browser.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛠️</div>
+                <h3>PRODUCTIVITY</h3>
+                <p>Calculator, Notes, Calendar, File Manager, Terminal, and Code Editor for your daily tasks.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI POWERED</h3>
+                <p>Chat with AI directly on your device. Weather forecasts and smart features included.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>CUSTOMIZABLE</h3>
+                <p>Multiple themes, color palettes, wallpapers, and sounds. Make it truly yours.</p>
+            </div>
+        </section>
+        
+        <section class="apps-section" id="apps">
+            <div class="section-header">
+                <h2>ALL THE APPS</h2>
+                <p>19+ apps for games, productivity, and fun</p>
+            </div>
+            <div class="apps-grid">
+                <div class="app-item"><div class="app-item-icon">🐍</div><div class="app-item-name">SNAKE</div></div>
+                <div class="app-item"><div class="app-item-icon">🧱</div><div class="app-item-name">TETRIS</div></div>
+                <div class="app-item"><div class="app-item-icon">♟️</div><div class="app-item-name">CHESS</div></div>
+                <div class="app-item"><div class="app-item-icon">🏎️</div><div class="app-item-name">RACE</div></div>
+                <div class="app-item"><div class="app-item-icon">⚡</div><div class="app-item-name">PKMN</div></div>
+                <div class="app-item"><div class="app-item-icon">🔢</div><div class="app-item-name">CALC</div></div>
+                <div class="app-item"><div class="app-item-icon">📝</div><div class="app-item-name">NOTES</div></div>
+                <div class="app-item"><div class="app-item-icon">📅</div><div class="app-item-name">DATE</div></div>
+                <div class="app-item"><div class="app-item-icon">📁</div><div class="app-item-name">FILES</div></div>
+                <div class="app-item"><div class="app-item-icon">💻</div><div class="app-item-name">TERM</div></div>
+                <div class="app-item"><div class="app-item-icon">⌨️</div><div class="app-item-name">CODE</div></div>
+                <div class="app-item"><div class="app-item-icon">🌐</div><div class="app-item-name">WEB</div></div>
+                <div class="app-item"><div class="app-item-icon">🎵</div><div class="app-item-name">MUSIC</div></div>
+                <div class="app-item"><div class="app-item-icon">🌤</div><div class="app-item-name">WEATHER</div></div>
+                <div class="app-item"><div class="app-item-icon">🤖</div><div class="app-item-name">GB-AI</div></div>
+                <div class="app-item"><div class="app-item-icon">📸</div><div class="app-item-name">PHOTO</div></div>
+                <div class="app-item"><div class="app-item-icon">⏰</div><div class="app-item-name">CLOCK</div></div>
+                <div class="app-item"><div class="app-item-icon">🛍️</div><div class="app-item-name">STORE</div></div>
+                <div class="app-item"><div class="app-item-icon">⚙️</div><div class="app-item-name">SET</div></div>
+            </div>
+        </section>
+        
+        <section class="cta-section" id="about">
+            <h2>READY TO RELIVE THE MAGIC?</h2>
+            <p>Launch GameBoy OS and experience the retro-future today</p>
+            <button class="cta-button" onclick="window.location.href='gameboyos/'">
+                <span>🎮</span> LAUNCH GAMEBOY OS
+            </button>
+        </section>
+        
+        <footer>
+            <p>Built with <span>♥</span> | GameBoy OS 2026</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#00ffff', '#ff00ff', '#ffff00', '#00ff00'];
+        
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.width = (2 + Math.random() * 4) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

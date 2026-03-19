@@ -1,0 +1,21 @@
+.folder-content {
+  flex: 1;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 8px;
+}
+
+.folder-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--gb-mid);
+}

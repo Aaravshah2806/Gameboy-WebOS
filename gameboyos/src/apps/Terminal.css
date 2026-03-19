@@ -1,0 +1,50 @@
+.terminal-app {
+  background-color: var(--gb-dark, #0f380f) !important;
+  color: var(--gb-bg, #9bbc0f);
+  font-family: "VT323", monospace;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.terminal-line {
+  margin-bottom: 2px;
+  word-break: break-all;
+}
+
+.terminal-input-form {
+  display: flex;
+  align-items: center;
+}
+
+.prompt {
+  margin-right: 5px;
+}
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  flex: 1;
+  outline: none;
+  padding: 0;
+}
+
+.terminal-app .app-header {
+  background-color: var(--gb-mid, #306230);
+  color: var(--gb-dark, #0f380f);
+  border-bottom: 2px solid var(--gb-dark, #0f380f);
+}
+
+.terminal-app .back-btn {
+  color: var(--gb-dark, #0f380f);
+}

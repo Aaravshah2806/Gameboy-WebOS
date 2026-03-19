@@ -1,0 +1,596 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  --gb-bg: #9BBC0F;
+  --gb-dark: #0F380F;
+  --gb-mid: #306230;
+  --gb-light: #8BAC0F;
+  --gb-off: #C4CFA1;
+  --gb-shell: #A8A8A8;
+  --gb-btn: #8B1D4F;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(ellipse at center, #2a2a2a 0%, #0a0a0a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* Fullscreen Mode - Scaled Up UI */
+body.fullscreen-mode {
+  background: var(--gb-bg, #9BBC0F);
+}
+
+body.fullscreen-mode .gb-shell {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  min-height: 100vh;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  justify-content: center;
+  /* Scale up entire content */
+  transform: scale(1);
+}
+
+body.fullscreen-mode .screen-header,
+body.fullscreen-mode .controls-area,
+body.fullscreen-mode .start-select-area,
+body.fullscreen-mode .start-select-labels {
+  display: none !important;
+}
+
+body.fullscreen-mode .screen-container {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  /* Add vignette effect */
+  position: relative;
+}
+
+body.fullscreen-mode .screen-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.15) 100%);
+  z-index: 100;
+}
+
+body.fullscreen-mode .scanlines {
+  opacity: 0.5;
+  animation: none;
+  transform: none;
+}
+
+body.fullscreen-mode .app-screen {
+  height: 100%;
+  padding: 0;
+}
+
+body.fullscreen-mode .gb-shell::before {
+  display: none;
+}
+
+/* Fullscreen: Scale App Header */
+body.fullscreen-mode .app-header {
+  height: 48px;
+  font-size: 14px;
+  padding: 0 16px;
+}
+
+body.fullscreen-mode .back-btn {
+  font-size: 24px;
+  padding: 4px 8px;
+}
+
+/* Fullscreen: Scale Desktop Grid */
+body.fullscreen-mode .desktop-grid {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px 16px;
+  padding: 24px 16px;
+}
+
+body.fullscreen-mode .app-box {
+  width: 72px;
+  height: 72px;
+  font-size: 32px;
+  border-width: 3px;
+  border-radius: 8px;
+}
+
+body.fullscreen-mode .app-label {
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+/* Fullscreen: Scale Status Bar */
+body.fullscreen-mode .status-bar {
+  height: 36px;
+  font-size: 12px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+
+body.fullscreen-mode .status-icons {
+  gap: 12px;
+}
+
+body.fullscreen-mode .status-help,
+body.fullscreen-mode .status-qs,
+body.fullscreen-mode .status-fullscreen {
+  font-size: 16px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Fullscreen: Scale App Content */
+body.fullscreen-mode .settings-content {
+  padding: 20px;
+}
+
+body.fullscreen-mode .setting-group h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+}
+
+body.fullscreen-mode .theme-grid,
+body.fullscreen-mode .palette-grid,
+body.fullscreen-mode .wallpaper-grid {
+  gap: 12px;
+}
+
+body.fullscreen-mode .theme-btn,
+body.fullscreen-mode .palette-btn,
+body.fullscreen-mode .wallpaper-btn {
+  font-size: 10px;
+  padding: 16px 12px;
+  border-width: 3px;
+}
+
+body.fullscreen-mode .palette-preview .swatch {
+  width: 16px;
+  height: 16px;
+}
+
+body.fullscreen-mode .startup-name-input {
+  font-size: 14px;
+  padding: 12px 16px;
+}
+
+body.fullscreen-mode .toggle-row {
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+/* Fullscreen: Scale Calculator */
+body.fullscreen-mode .calc-display {
+  font-size: 48px;
+  padding: 16px;
+  min-height: 72px;
+}
+
+body.fullscreen-mode .calc-btn {
+  font-size: 18px;
+  padding: 20px 8px;
+  border-width: 3px;
+}
+
+body.fullscreen-mode .calc-sci-btn {
+  font-size: 10px !important;
+  padding: 12px 4px !important;
+}
+
+body.fullscreen-mode .calc-history {
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+/* Fullscreen: Scale Music Player */
+body.fullscreen-mode .vinyl {
+  width: 140px;
+  height: 140px;
+}
+
+body.fullscreen-mode .vinyl-center {
+  width: 32px;
+  height: 32px;
+}
+
+body.fullscreen-mode .track-title {
+  font-size: 16px;
+}
+
+body.fullscreen-mode .track-artist {
+  font-size: 24px;
+}
+
+body.fullscreen-mode .player-controls button {
+  font-size: 28px;
+  padding: 12px 20px;
+}
+
+body.fullscreen-mode .play-btn {
+  font-size: 36px !important;
+}
+
+body.fullscreen-mode .volume-slider {
+  width: 160px;
+  height: 12px;
+}
+
+body.fullscreen-mode .playlist-item {
+  font-size: 12px;
+  padding: 12px;
+}
+
+body.fullscreen-mode .progress-bar {
+  height: 12px;
+}
+
+body.fullscreen-mode .time-label {
+  font-size: 16px;
+}
+
+/* Fullscreen: Scale Chat */
+body.fullscreen-mode .chat-messages {
+  padding: 20px;
+}
+
+body.fullscreen-mode .chat-bubble {
+  font-size: 24px;
+  padding: 16px 20px;
+  max-width: 80%;
+}
+
+body.fullscreen-mode .chat-input {
+  font-size: 24px;
+  padding: 16px 20px;
+}
+
+body.fullscreen-mode .chat-send {
+  font-size: 24px;
+  padding: 16px 28px;
+}
+
+/* Fullscreen: Scale Weather */
+body.fullscreen-mode .weather-input {
+  font-size: 24px;
+  padding: 16px 20px;
+}
+
+body.fullscreen-mode .weather-go {
+  font-size: 12px;
+  padding: 16px 24px;
+}
+
+body.fullscreen-mode .weather-temp-lg {
+  font-size: 96px;
+}
+
+body.fullscreen-mode .weather-icon-lg {
+  font-size: 96px;
+}
+
+body.fullscreen-mode .weather-desc-lg {
+  font-size: 14px;
+}
+
+body.fullscreen-mode .weather-city-lg {
+  font-size: 12px;
+}
+
+body.fullscreen-mode .detail-icon {
+  font-size: 32px;
+}
+
+body.fullscreen-mode .detail-label {
+  font-size: 10px;
+}
+
+body.fullscreen-mode .detail-value {
+  font-size: 28px;
+}
+
+body.fullscreen-mode .forecast-icon {
+  font-size: 28px;
+}
+
+body.fullscreen-mode .forecast-date {
+  font-size: 10px;
+}
+
+body.fullscreen-mode .forecast-temps {
+  font-size: 20px;
+}
+
+/* Fullscreen: Scale Files & Notes */
+body.fullscreen-mode .file-list,
+body.fullscreen-mode .notes-list {
+  padding: 16px;
+}
+
+body.fullscreen-mode .file-item,
+body.fullscreen-mode .note-item {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+body.fullscreen-mode .file-name,
+body.fullscreen-mode .note-title {
+  font-size: 14px;
+}
+
+body.fullscreen-mode .note-preview {
+  font-size: 12px;
+}
+
+body.fullscreen-mode .empty-icon {
+  font-size: 96px;
+}
+
+body.fullscreen-mode .empty-title {
+  font-size: 16px;
+}
+
+body.fullscreen-mode .empty-text {
+  font-size: 24px;
+}
+
+body.fullscreen-mode .empty-btn {
+  font-size: 14px;
+  padding: 20px 40px;
+}
+
+/* Fullscreen: Scale Snake */
+body.fullscreen-mode .snake-canvas {
+  transform: scale(1.5);
+}
+
+body.fullscreen-mode .snake-start {
+  font-size: 16px;
+  padding: 20px 40px;
+}
+
+body.fullscreen-mode .snake-go {
+  font-size: 20px;
+}
+
+body.fullscreen-mode .snake-hi {
+  font-size: 14px;
+}
+
+/* Fullscreen: Scale Chess */
+body.fullscreen-mode .chess-cell {
+  width: 36px;
+  height: 36px;
+}
+
+body.fullscreen-mode .chess-piece {
+  font-size: 28px;
+}
+
+/* Fullscreen: Scale Calendar */
+body.fullscreen-mode .calendar-day {
+  font-size: 14px;
+  height: 36px;
+}
+
+body.fullscreen-mode .calendar-month {
+  font-size: 14px;
+}
+
+/* Fullscreen: Scale Stats */
+body.fullscreen-mode .stat-box {
+  padding: 16px;
+}
+
+body.fullscreen-mode .stat-label {
+  font-size: 10px;
+}
+
+body.fullscreen-mode .stat-value {
+  font-size: 20px;
+}
+
+/* Fullscreen: Scale Terminal */
+body.fullscreen-mode .terminal-line {
+  font-size: 16px;
+}
+
+body.fullscreen-mode .terminal-input {
+  font-size: 16px;
+}
+
+/* Fullscreen: Scale Notifications */
+body.fullscreen-mode .notification-toast {
+  font-size: 10px;
+  padding: 8px 12px;
+}
+
+body.fullscreen-mode .notification-tray {
+  top: 48px;
+}
+
+/* Fullscreen: Scale Game Boards */
+body.fullscreen-mode .pokemon-app .pk-sprite {
+  font-size: 48px;
+}
+
+body.fullscreen-mode .pokemon-app .pk-big-sprite {
+  font-size: 72px;
+}
+
+body.fullscreen-mode .pokemon-app .pk-name {
+  font-size: 12px;
+}
+
+body.fullscreen-mode .pokemon-app .pk-move {
+  font-size: 10px;
+  padding: 12px;
+}
+
+/* Fullscreen: Scale Quick Settings */
+body.fullscreen-mode .qs-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 24px;
+}
+
+body.fullscreen-mode .qs-btn {
+  padding: 32px 16px;
+}
+
+body.fullscreen-mode .qs-icon {
+  font-size: 48px;
+}
+
+body.fullscreen-mode .qs-label {
+  font-size: 12px;
+}
+
+body.fullscreen-mode .qs-info {
+  padding: 20px;
+}
+
+body.fullscreen-mode .qs-info-row {
+  font-size: 20px;
+}
+
+/* Fullscreen: Scale Theme Store */
+body.fullscreen-mode .store-tab {
+  font-size: 12px;
+  padding: 16px;
+}
+
+body.fullscreen-mode .theme-card {
+  border-width: 3px;
+}
+
+body.fullscreen-mode .theme-preview {
+  height: 100px;
+}
+
+body.fullscreen-mode .theme-name {
+  font-size: 12px;
+}
+
+body.fullscreen-mode .achievement-name {
+  font-size: 12px;
+}
+
+body.fullscreen-mode .achievement-desc {
+  font-size: 20px;
+}
+
+/* Fullscreen: Scale Screenshot */
+body.fullscreen-mode .screenshot-icon {
+  font-size: 96px;
+}
+
+body.fullscreen-mode .screenshot-text {
+  font-size: 14px;
+}
+
+body.fullscreen-mode .screenshot-btn {
+  font-size: 16px;
+  padding: 24px 48px;
+}
+
+/* ═══════════════════════════════════════════════
+   THE GAME BOY SHELL — Realistic Hardware Look
+   ═══════════════════════════════════════════════ */
+
+.gb-shell {
+  width: 420px;
+  min-height: 700px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--gb-shell) 100%, white 12%) 0%,
+    var(--gb-shell) 40%,
+    color-mix(in srgb, var(--gb-shell) 100%, black 10%) 100%
+  );
+  border-radius: 12px 12px 12px 80px;
+  position: relative;
+  box-shadow:
+    /* outer shadow */
+    8px 12px 28px rgba(0, 0, 0, 0.6),
+    /* inner highlight on top-left edge */
+    inset 2px 2px 6px rgba(255,255,255,0.15),
+    /* inner shadow on bottom-right */
+    inset -3px -3px 8px rgba(0,0,0,0.2);
+  padding: 30px 30px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 0.4s ease;
+  /* subtle plastic texture */
+  background-size: 4px 4px;
+}
+
+/* Tiny label above screen */
+.gb-shell::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   APP SCREENS — Content inside the "LCD"
+   ═══════════════════════════════════════════════ */
+
+.app-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.app-header {
+  height: 28px;
+  background-color: var(--gb-dark);
+  color: var(--gb-bg);
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--gb-bg);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  transition: opacity 0.15s;
+}
+
+.back-btn:hover {
+  opacity: 0.7;
+}
+
+.back-btn:active {
+  transform: scale(0.9);
+}
